@@ -150,21 +150,21 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .visitor-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 30px;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 20px;
             background: rgba(212, 175, 55, 0.08);
             border: 1px solid var(--border);
             color: var(--gold-light);
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             font-weight: 500;
         }
         .visitor-badge i { color: var(--gold); }
@@ -172,13 +172,13 @@
         .cursor-toggle-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 30px;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 20px;
             background: rgba(212, 175, 55, 0.12);
             border: 1px solid var(--border);
             color: var(--gold-light);
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -198,8 +198,8 @@
         body.highlight-enabled input:focus,
         body.highlight-enabled textarea:focus {
             outline: 3px solid #FFD700 !important;
-            outline-offset: 3px !important;
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.75) !important;
+            outline-offset: 2px !important;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.75) !important;
         }
 
         body.highlight-enabled .icon-card.tv-focused,
@@ -288,34 +288,34 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.15);
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
         .links-header .links-title { margin-bottom: 0; }
 
+        /* BOTÕES COMPACTOS DE ROLAGEM DA GRADE */
         .scroll-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
+            gap: 4px;
         }
         .scroll-btn {
-            background: rgba(212, 175, 55, 0.15);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.3);
             color: var(--gold-light);
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 0.85rem;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            font-size: 0.78rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
+            transition: background 0.15s ease, color 0.15s ease;
         }
         .scroll-btn:hover {
             background: var(--gold);
@@ -333,11 +333,11 @@
             scrollbar-color: var(--gold) rgba(15, 15, 26, 0.8);
             scroll-behavior: smooth;
         }
-        .links-grid::-webkit-scrollbar { width: 16px; }
-        .links-grid::-webkit-scrollbar-track { background: rgba(15, 15, 26, 0.9); border-radius: 8px; }
+        .links-grid::-webkit-scrollbar { width: 12px; }
+        .links-grid::-webkit-scrollbar-track { background: rgba(15, 15, 26, 0.9); border-radius: 6px; }
         .links-grid::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-            border-radius: 8px;
+            border-radius: 6px;
         }
 
         .icon-card {
@@ -410,7 +410,7 @@
         .icon-card:hover .icon-actions { opacity: 1; }
 
         .btn-icon-sm {
-            width: 26px; height: 26px;
+            width: 24px; height: 24px;
             border-radius: 4px;
             border: none;
             background: transparent;
@@ -419,7 +419,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
         }
         .btn-icon-sm:hover { background: rgba(255,255,255,0.12); color: var(--gold); }
         .btn-icon-sm.delete:hover { background: rgba(231, 76, 60, 0.25); color: var(--danger); }
@@ -472,7 +472,7 @@
             right: 8px;
             top: 50%;
             transform: translateY(-50%);
-            width: 32px; height: 32px;
+            width: 30px; height: 30px;
             border-radius: 6px;
             border: none;
             background: rgba(255,255,255,0.1);
@@ -485,9 +485,9 @@
 
         .backup-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn-action {
-            padding: 10px 16px;
+            padding: 8px 14px;
             border-radius: var(--radius-sm);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             border: 1px solid var(--border);
             cursor: pointer;
             background: var(--bg-input);
@@ -504,32 +504,44 @@
         }
         .btn-action.danger { border-color: rgba(231, 76, 60, 0.4); color: var(--danger); }
 
+        /* BARRA FLUTUANTE COMPACTA (OCUPA MÍNIMO ESPAÇO NA TELA) */
         .floating-scroll-pad {
             position: fixed;
-            bottom: 18px;
-            right: 18px;
+            bottom: 12px;
+            right: 12px;
             z-index: 900;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            background: rgba(15, 15, 26, 0.92);
-            padding: 8px;
-            border-radius: 14px;
-            border: 1px solid var(--gold);
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+            gap: 4px;
+            background: rgba(15, 15, 26, 0.82);
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+            opacity: 0.72;
+            transition: opacity 0.2s ease;
+        }
+        .floating-scroll-pad:hover,
+        .floating-scroll-pad:focus-within {
+            opacity: 1;
         }
         .floating-scroll-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            background: rgba(212, 175, 55, 0.16);
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.14);
             color: var(--gold-light);
-            font-size: 1rem;
+            font-size: 0.8rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .floating-scroll-btn:hover {
+            background: var(--gold);
+            color: #0f0f1a;
         }
 
         .toast-container {
@@ -612,18 +624,18 @@
     <div class="particles" id="particles"></div>
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- Teclas Flutuantes de Rolagem Geral da Página -->
-    <div class="floating-scroll-pad" title="Teclas de Rolagem da Página">
-        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('top')" title="Ir para o Topo da Página" aria-label="Topo da Página">
+    <!-- Teclas Flutuantes Compactas de Rolagem da Página -->
+    <div class="floating-scroll-pad" title="Rolagem da Página">
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('top')" title="Topo da Página" aria-label="Topo da Página">
             <i class="fas fa-angle-double-up"></i>
         </button>
-        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('up')" title="Rolar Página para Cima" aria-label="Rolar Página para Cima">
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('up')" title="Rolar para Cima" aria-label="Rolar para Cima">
             <i class="fas fa-chevron-up"></i>
         </button>
-        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('down')" title="Rolar Página para Baixo" aria-label="Rolar Página para Baixo">
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('down')" title="Rolar para Baixo" aria-label="Rolar para Baixo">
             <i class="fas fa-chevron-down"></i>
         </button>
-        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('bottom')" title="Ir para o Final da Página" aria-label="Final da Página">
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('bottom')" title="Final da Página" aria-label="Final da Página">
             <i class="fas fa-angle-double-down"></i>
         </button>
     </div>
@@ -696,17 +708,17 @@
                     <i class="fas fa-th-large"></i>
                     Meus Links
                 </div>
-                <div class="scroll-controls" role="toolbar" aria-label="Teclas de rolagem dos links">
-                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('top')" title="Rolar Lista ao Topo">
+                <div class="scroll-controls" role="toolbar" aria-label="Rolagem dos links">
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('top')" title="Rolar Lista ao Topo" aria-label="Rolar Lista ao Topo">
                         <i class="fas fa-angle-double-up"></i>
                     </button>
-                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('up')" title="Rolar Lista para Cima">
-                        <i class="fas fa-arrow-up"></i> Subir
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('up')" title="Rolar Lista para Cima" aria-label="Rolar Lista para Cima">
+                        <i class="fas fa-chevron-up"></i>
                     </button>
-                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('down')" title="Rolar Lista para Baixo">
-                        <i class="fas fa-arrow-down"></i> Descer
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('down')" title="Rolar Lista para Baixo" aria-label="Rolar Lista para Baixo">
+                        <i class="fas fa-chevron-down"></i>
                     </button>
-                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('bottom')" title="Rolar Lista ao Final">
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('bottom')" title="Rolar Lista ao Final" aria-label="Rolar Lista ao Final">
                         <i class="fas fa-angle-double-down"></i>
                     </button>
                 </div>
@@ -838,7 +850,7 @@
                 cursorEl.classList.add('hidden');
                 document.body.classList.add('highlight-enabled');
                 btn.classList.add('active');
-                label.textContent = 'Cursor TV: S Foco';
+                label.textContent = 'Cursor TV: Só Foco';
             } else {
                 cursorEl.classList.add('hidden');
                 document.body.classList.remove('highlight-enabled');
@@ -1289,7 +1301,7 @@
 
                 showModal(
                     'Restaurar Backup',
-                    `Restaurar ${restored.length} links? Os links atuais serão substitudos.`,
+                    `Restaurar ${restored.length} links? Os links atuais serão substituídos.`,
                     'Restaurar',
                     () => {
                         links = restored.map(l => ({ ...l, timestamp: l.timestamp || Date.now() }));
