@@ -24,8 +24,8 @@
             --text-muted: #a0a0b0;
             --text-dim: #6b6b7b;
             --shadow: 0 8px 32px rgba(0,0,0,0.45);
-            --radius: 16px;
-            --radius-sm: 10px;
+            --radius: 14px;
+            --radius-sm: 8px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +35,7 @@
             background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
             min-height: 100vh;
             color: var(--text-main);
-            padding: 20px 12px 60px 12px;
+            padding: 14px 10px 50px 10px;
             position: relative;
             overflow-x: hidden;
             scroll-behavior: smooth;
@@ -90,30 +90,25 @@
 
         .header {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 14px;
             position: relative;
             z-index: 1;
         }
         .profile-wrapper {
             position: relative;
             display: inline-block;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
-        /* ÍCONE EMBUTIDO DE ALTA VISIBILIDADE PARA TV */
         .app-emblem {
-            width: 88px;
-            height: 88px;
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             background: linear-gradient(145deg, #252542 0%, #141426 100%);
-            border: 3px solid var(--gold);
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.35), 0 4px 15px rgba(0,0,0,0.45);
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.35), 0 4px 12px rgba(0,0,0,0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .app-emblem svg {
-            width: 54px;
-            height: 54px;
         }
         .app-emblem img {
             width: 100%;
@@ -124,8 +119,8 @@
         }
         .profile-ring {
             position: absolute;
-            top: -6px; left: -6px;
-            width: 100px; height: 100px;
+            top: -5px; left: -5px;
+            width: 78px; height: 78px;
             border: 2px solid transparent;
             border-top-color: var(--gold);
             border-radius: 50%;
@@ -136,14 +131,14 @@
         h1 {
             font-family: 'Great Vibes', cursive;
             color: var(--gold);
-            font-size: 2.3rem;
+            font-size: 2rem;
             text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
             letter-spacing: 1px;
         }
         .subtitle {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 2px;
+            font-size: 0.82rem;
+            margin-top: 1px;
         }
 
         .top-controls {
@@ -152,19 +147,19 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         .visitor-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 11px;
+            gap: 5px;
+            padding: 4px 10px;
             border-radius: 20px;
             background: rgba(212, 175, 55, 0.08);
             border: 1px solid var(--border);
             color: var(--gold-light);
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 500;
         }
         .visitor-badge i { color: var(--gold); }
@@ -172,13 +167,13 @@
         .cursor-toggle-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
+            gap: 5px;
+            padding: 4px 10px;
             border-radius: 20px;
             background: rgba(212, 175, 55, 0.12);
             border: 1px solid var(--border);
             color: var(--gold-light);
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -206,7 +201,7 @@
         body.highlight-enabled .icon-card:focus {
             background: var(--bg-card-hover) !important;
             border-color: #FFD700 !important;
-            transform: translateY(-4px) scale(1.04) !important;
+            transform: translateY(-2px) scale(1.03) !important;
         }
         body.highlight-enabled .icon-card.tv-focused .icon-actions,
         body.highlight-enabled .icon-card:focus .icon-actions {
@@ -215,81 +210,124 @@
 
         .container {
             width: 100%;
-            max-width: 860px;
+            max-width: 960px;
             margin: 0 auto;
             position: relative;
             z-index: 1;
         }
 
-        .form-card, .links-container, .backup-card {
+        /* JANELA DE INSERÇÃO COMPACTA COM CAMPOS EXPANSÍVEIS AO USAR */
+        .form-card {
             background: var(--bg-card);
             border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
         }
 
-        .form-title, .links-title, .backup-title {
-            font-size: 0.95rem;
+        .links-container, .backup-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            font-size: 0.78rem;
             color: var(--gold);
-            margin-bottom: 12px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .links-title, .backup-title {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
             font-weight: 600;
         }
 
         .input-group {
             display: flex;
-            gap: 10px;
+            gap: 6px;
             flex-wrap: wrap;
+            align-items: center;
         }
         .input-wrapper {
-            flex: 1;
-            min-width: 150px;
+            flex: 0.65 1 110px;
+            min-width: 95px;
             position: relative;
+            transition: flex 0.2s ease, min-width 0.2s ease;
+        }
+        .input-wrapper:focus-within,
+        .input-wrapper.expanded {
+            flex: 2.2 1 240px;
+            min-width: 210px;
         }
         .input-wrapper i {
             position: absolute;
-            left: 12px;
+            left: 8px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-dim);
-            font-size: 0.9rem;
+            font-size: 0.74rem;
+            pointer-events: none;
         }
         .input-group input {
             width: 100%;
-            padding: 12px 12px 12px 36px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 6px 8px 6px 25px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
             border-radius: var(--radius-sm);
-            font-size: 0.95rem;
+            font-size: 0.8rem;
             background: var(--bg-input);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
+            transition: padding 0.2s ease, font-size 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .input-wrapper:focus-within input,
+        .input-wrapper.expanded input,
+        .input-group input.tv-focused {
+            padding: 9px 10px 9px 28px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.11);
+            border-color: var(--gold);
         }
 
+        /* BOTÃO SALVAR COMPACTO */
         .btn-primary {
-            padding: 12px 24px;
+            padding: 6px 10px;
             border-radius: var(--radius-sm);
-            font-size: 0.95rem;
+            font-size: 0.78rem;
             border: none;
             cursor: pointer;
             font-weight: 700;
             background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
             color: #0f0f1a;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             white-space: nowrap;
+            width: auto;
+            flex: 0 0 auto;
+        }
+        .btn-primary i {
+            font-size: 0.74rem;
         }
 
         .links-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.15);
             flex-wrap: wrap;
             gap: 8px;
@@ -307,10 +345,10 @@
             border: 1px solid rgba(212, 175, 55, 0.3);
             color: var(--gold-light);
             border-radius: 6px;
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             padding: 0;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -322,18 +360,19 @@
             color: #0f0f1a;
         }
 
+        /* GRADE E CARTÕES COMPACTOS PARA EXIBIR MAIS ITENS */
         .links-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 16px;
-            max-height: 62vh;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            gap: 10px;
+            max-height: 66vh;
             overflow-y: auto;
-            padding: 10px;
+            padding: 6px;
             scrollbar-width: auto;
             scrollbar-color: var(--gold) rgba(15, 15, 26, 0.8);
             scroll-behavior: smooth;
         }
-        .links-grid::-webkit-scrollbar { width: 12px; }
+        .links-grid::-webkit-scrollbar { width: 10px; }
         .links-grid::-webkit-scrollbar-track { background: rgba(15, 15, 26, 0.9); border-radius: 6px; }
         .links-grid::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
@@ -341,53 +380,53 @@
         }
 
         .icon-card {
-            background: rgba(20, 20, 35, 0.75);
+            background: rgba(20, 20, 35, 0.78);
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: var(--radius-sm);
-            padding: 18px 10px 14px 10px;
+            padding: 10px 6px 8px 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
             position: relative;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.22);
         }
         .icon-card:hover {
             background: var(--bg-card-hover);
             border-color: var(--gold);
-            transform: translateY(-4px);
+            transform: translateY(-2px);
         }
 
         .icon-favicon {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
             background: rgba(212, 175, 55, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             border: 1px solid rgba(212, 175, 55, 0.25);
         }
-        .icon-favicon svg { width: 28px; height: 28px; }
-        .icon-favicon img { width: 30px; height: 30px; border-radius: 6px; object-fit: contain; }
+        .icon-favicon svg { width: 20px; height: 20px; }
+        .icon-favicon img { width: 22px; height: 22px; border-radius: 4px; object-fit: contain; }
 
         .icon-name {
             color: var(--text-main);
-            font-size: 0.9rem;
+            font-size: 0.78rem;
             font-weight: 600;
             width: 100%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
         .icon-url {
             color: var(--text-dim);
-            font-size: 0.72rem;
+            font-size: 0.65rem;
             width: 100%;
             white-space: nowrap;
             overflow: hidden;
@@ -396,21 +435,21 @@
 
         .icon-actions {
             position: absolute;
-            top: 6px;
-            right: 6px;
+            top: 4px;
+            right: 4px;
             display: flex;
-            gap: 4px;
+            gap: 2px;
             opacity: 0;
-            transition: opacity 0.2s ease;
-            background: rgba(15, 15, 26, 0.92);
-            border-radius: 6px;
-            padding: 3px;
+            transition: opacity 0.18s ease;
+            background: rgba(15, 15, 26, 0.94);
+            border-radius: 5px;
+            padding: 2px;
             border: 1px solid var(--border);
         }
         .icon-card:hover .icon-actions { opacity: 1; }
 
         .btn-icon-sm {
-            width: 24px; height: 24px;
+            width: 20px; height: 20px;
             border-radius: 4px;
             border: none;
             background: transparent;
@@ -419,7 +458,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
+            font-size: 0.68rem;
         }
         .btn-icon-sm:hover { background: rgba(255,255,255,0.12); color: var(--gold); }
         .btn-icon-sm.delete:hover { background: rgba(231, 76, 60, 0.25); color: var(--danger); }
@@ -427,24 +466,25 @@
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 40px 20px;
+            padding: 28px 16px;
             color: var(--text-dim);
+            font-size: 0.86rem;
         }
-        .empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; }
+        .empty-state svg { width: 38px; height: 38px; margin-bottom: 8px; }
 
         .backup-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
             gap: 8px;
         }
         .backup-header .backup-title { margin-bottom: 0; }
 
         .backup-status {
-            font-size: 0.8rem;
-            padding: 4px 12px;
+            font-size: 0.76rem;
+            padding: 3px 10px;
             border-radius: 20px;
             background: rgba(46, 204, 113, 0.12);
             color: var(--success);
@@ -454,12 +494,12 @@
         }
         .backup-status.offline { background: rgba(231, 76, 60, 0.12); color: var(--danger); }
 
-        .backup-input-group { position: relative; margin-bottom: 12px; }
+        .backup-input-group { position: relative; margin-bottom: 10px; }
         .backup-input-group textarea {
             width: 100%;
-            height: 52px;
-            padding: 12px 44px 12px 12px;
-            font-size: 0.85rem;
+            height: 44px;
+            padding: 10px 40px 10px 10px;
+            font-size: 0.8rem;
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: var(--radius-sm);
             background: var(--bg-input);
@@ -469,10 +509,10 @@
         }
         .backup-input-group .copy-btn {
             position: absolute;
-            right: 8px;
+            right: 7px;
             top: 50%;
             transform: translateY(-50%);
-            width: 30px; height: 30px;
+            width: 28px; height: 28px;
             border-radius: 6px;
             border: none;
             background: rgba(255,255,255,0.1);
@@ -483,18 +523,18 @@
             justify-content: center;
         }
 
-        .backup-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .backup-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
         .btn-action {
-            padding: 8px 14px;
+            padding: 7px 12px;
             border-radius: var(--radius-sm);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             border: 1px solid var(--border);
             cursor: pointer;
             background: var(--bg-input);
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             font-weight: 600;
         }
         .btn-action.primary {
@@ -504,7 +544,7 @@
         }
         .btn-action.danger { border-color: rgba(231, 76, 60, 0.4); color: var(--danger); }
 
-        /* BARRA FLUTUANTE COMPACTA (OCUPA MÍNIMO ESPAÇO NA TELA) */
+        /* BARRA FLUTUANTE COMPACTA */
         .floating-scroll-pad {
             position: fixed;
             bottom: 12px;
@@ -526,13 +566,13 @@
             opacity: 1;
         }
         .floating-scroll-btn {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 7px;
             border: 1px solid rgba(212, 175, 55, 0.3);
             background: rgba(212, 175, 55, 0.14);
             color: var(--gold-light);
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -557,7 +597,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
-            padding: 12px 18px;
+            padding: 10px 16px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -567,7 +607,7 @@
         .toast.success i { color: var(--success); }
         .toast.error i { color: var(--danger); }
         .toast.info i { color: var(--gold); }
-        .toast-text { font-size: 0.85rem; color: var(--text-main); }
+        .toast-text { font-size: 0.82rem; color: var(--text-main); }
 
         .modal-overlay {
             position: fixed;
@@ -585,30 +625,32 @@
         .modal {
             background: var(--bg-card);
             border-radius: var(--radius);
-            padding: 24px;
+            padding: 20px;
             max-width: 380px;
             width: 90%;
             border: 1px solid var(--gold);
         }
-        .modal-title { font-size: 1.1rem; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
-        .modal-text { font-size: 0.95rem; color: var(--text-main); margin-bottom: 20px; line-height: 1.5; }
+        .modal-title { font-size: 1.05rem; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
+        .modal-text { font-size: 0.9rem; color: var(--text-main); margin-bottom: 18px; line-height: 1.45; }
         .modal-buttons { display: flex; gap: 10px; justify-content: flex-end; }
 
         .footer {
             text-align: center;
-            margin-top: 20px;
-            padding: 12px;
+            margin-top: 14px;
+            padding: 8px;
             color: var(--text-dim);
-            font-size: 0.8rem;
+            font-size: 0.76rem;
         }
         .footer i { color: var(--danger); }
 
         @media (max-width: 480px) {
-            h1 { font-size: 1.7rem; }
-            .input-group { flex-direction: column; }
-            .btn-primary { width: 100%; justify-content: center; }
+            h1 { font-size: 1.6rem; }
+            .input-wrapper { flex: 1 1 120px; min-width: 110px; }
+            .input-wrapper:focus-within,
+            .input-wrapper.expanded { flex: 1 1 100%; min-width: 100%; }
+            .btn-primary { width: auto; justify-content: center; }
             .icon-actions { opacity: 1; }
-            .links-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+            .links-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
         }
     </style>
 </head>
@@ -654,11 +696,10 @@
     <header class="header">
         <div class="profile-wrapper">
             <div class="profile-ring"></div>
-            <!-- FOTO DO PERFIL RECORTADA EM CÍRCULO -->
             <div class="app-emblem" title="Foto do perfil">
                 <img src="https://i.ibb.co/VpvZ90tV/IMG-20260714-173055.jpg"
                      alt="Foto do perfil"
-                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color:#D4AF37;font-size:12px&quot;>Imagem indisponível</span>';">
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color:#D4AF37;font-size:11px&quot;>Imagem indisponível</span>';">
             </div>
         </div>
         <h1>Sites Preferidos Helenio</h1>
@@ -683,13 +724,13 @@
                 <span id="formTitleText">Adicionar Novo Link</span>
             </div>
             <div class="input-group">
-                <div class="input-wrapper">
+                <div class="input-wrapper" id="siteNameWrapper">
                     <i class="fas fa-tag"></i>
-                    <input type="text" id="siteName" class="tv-focusable" placeholder="Nome do site" onkeypress="handleEnter(event)">
+                    <input type="text" id="siteName" class="tv-focusable" placeholder="Novo site" oninput="syncInputExpandState()" onfocus="syncInputExpandState()" onblur="syncInputExpandState()" onkeypress="handleEnter(event)">
                 </div>
-                <div class="input-wrapper">
+                <div class="input-wrapper" id="siteUrlWrapper">
                     <i class="fas fa-link"></i>
-                    <input type="text" id="siteUrl" class="tv-focusable" placeholder="URL do site" onkeypress="handleEnter(event)">
+                    <input type="text" id="siteUrl" class="tv-focusable" placeholder="Novo endereço" oninput="syncInputExpandState()" onfocus="syncInputExpandState()" onblur="syncInputExpandState()" onkeypress="handleEnter(event)">
                 </div>
                 <button onclick="saveLink()" class="btn-primary tv-focusable" id="saveBtn">
                     <i class="fas fa-save"></i>
@@ -766,7 +807,6 @@
     <script>
         let links = JSON.parse(localStorage.getItem('helenio_links')) || [];
         let editIndex = -1;
-        // Modos: 'both' (Seta + Foco), 'focus' (Só Destaque), 'off' (Desligado)
         let cursorMode = 'both';
         let currentFocusedElement = null;
 
@@ -790,6 +830,7 @@
             atualizarTudo();
             atualizarContadorVisitantes();
             setupRemoteControlNavigation();
+            syncInputExpandState();
 
             const inicialId = localStorage.getItem(binStorageKey) || defaultBinId;
             if (inicialId && isValidBinId(inicialId.trim())) {
@@ -805,9 +846,18 @@
             }, 250);
         });
 
-        /* =========================================================
-           CURSOR VIRTUAL NA TELA + NAVEGAÇÃO ESPACIAL PARA CONTROLE TV
-           ========================================================= */
+        function syncInputExpandState() {
+            const pairs = [
+                { input: document.getElementById('siteName'), wrapper: document.getElementById('siteNameWrapper') },
+                { input: document.getElementById('siteUrl'), wrapper: document.getElementById('siteUrlWrapper') }
+            ];
+            pairs.forEach(({ input, wrapper }) => {
+                if (!input || !wrapper) return;
+                const active = document.activeElement === input || currentFocusedElement === input || input.value.trim().length > 0;
+                wrapper.classList.toggle('expanded', active);
+            });
+        }
+
         function initCursorMode() {
             const saved = localStorage.getItem(cursorModeKey);
             if (saved === 'focus' || saved === 'off' || saved === 'both') {
@@ -880,6 +930,7 @@
             currentFocusedElement = el;
             el.classList.add('tv-focused');
             el.focus({ preventScroll: true });
+            syncInputExpandState();
 
             el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
 
@@ -1038,9 +1089,6 @@
             }, true);
         }
 
-        /* =========================================================
-           ROLAGEM E FUNÇÕES DO APLICATIVO
-           ========================================================= */
         function scrollGrid(direction) {
             const grid = document.getElementById('linksGrid');
             if (!grid) return;
@@ -1240,7 +1288,7 @@
             editIndex = index;
             document.getElementById('formTitleText').textContent = 'Editar Link';
             document.getElementById('saveBtnText').textContent = 'Atualizar';
-            document.getElementById('cancelBtn').style.display = 'flex';
+            document.getElementById('cancelBtn').style.display = 'inline-flex';
             setTvFocus(document.getElementById('siteName'));
         }
 
@@ -1255,6 +1303,7 @@
             document.getElementById('formTitleText').textContent = 'Adicionar Novo Link';
             document.getElementById('saveBtnText').textContent = 'Salvar';
             document.getElementById('cancelBtn').style.display = 'none';
+            syncInputExpandState();
         }
 
         function confirmDelete(index) {
@@ -1334,7 +1383,6 @@
                     signal: controller.signal,
                     headers: {
                         "Content-Type": "application/json",
-                        // Use somente a chave restrita. Nunca envie Master Key no navegador.
                         "X-Access-Key": accessKey,
                         ...(options.headers || {})
                     }
