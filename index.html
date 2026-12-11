@@ -14,6 +14,7 @@
             --gold-dark: #B8960C;
             --gold-glow: rgba(212, 175, 55, 0.35);
             --bg-main: #0f0f1a;
+            --bg-body-gradient: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
             --bg-card: rgba(30, 30, 50, 0.88);
             --bg-card-hover: rgba(45, 45, 75, 0.98);
             --bg-input: rgba(255, 255, 255, 0.06);
@@ -32,13 +33,14 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            background: var(--bg-body-gradient);
             min-height: 100vh;
             color: var(--text-main);
             padding: 14px 10px 50px 10px;
             position: relative;
             overflow-x: hidden;
             scroll-behavior: smooth;
+            transition: background 0.35s ease, color 0.35s ease;
         }
 
         /* CURSOR VIRTUAL REAL (VISÍVEL NA TV E NO PC) */
@@ -185,6 +187,66 @@
             color: #fff;
         }
         .cursor-toggle-btn i { color: var(--gold); }
+
+        /* SELETOR DE COR DE FUNDO */
+        .bg-picker-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border);
+            color: var(--gold-light);
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+        .bg-picker-badge i { color: var(--gold); }
+        .bg-swatches {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .bg-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .bg-swatch:hover {
+            transform: scale(1.18);
+            border-color: var(--gold);
+        }
+        .bg-swatch.active {
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.85);
+            transform: scale(1.15);
+        }
+        .bg-custom-wrapper {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px dashed var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: conic-gradient(from 0deg, #ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
+        }
+        .bg-custom-wrapper input[type="color"] {
+            position: absolute;
+            inset: -4px;
+            width: 26px;
+            height: 26px;
+            opacity: 0;
+            cursor: pointer;
+            border: none;
+        }
 
         /* REALCE DE FOCO PARA CONTROLE REMOTO DA TV */
         body.highlight-enabled .tv-focusable:focus,
@@ -714,6 +776,21 @@
                 <i class="fas fa-location-arrow"></i>
                 <span id="cursorModeLabel">Cursor TV: Seta + Foco</span>
             </button>
+            <div class="bg-picker-badge" title="Escolher cor de fundo">
+                <i class="fas fa-palette"></i>
+                <span>Fundo:</span>
+                <div class="bg-swatches" id="bgSwatches">
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="default" onclick="selectBgTheme('default')" style="background: linear-gradient(135deg, #0f0f1a, #16213e);" title="Azul Noturno (Padrão)" aria-label="Fundo Azul Noturno"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="black" onclick="selectBgTheme('black')" style="background: #050508;" title="Preto Absoluto" aria-label="Fundo Preto Absoluto"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="emerald" onclick="selectBgTheme('emerald')" style="background: linear-gradient(135deg, #071e18, #0f3d32);" title="Verde Esmeralda" aria-label="Fundo Verde Esmeralda"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="bordeaux" onclick="selectBgTheme('bordeaux')" style="background: linear-gradient(135deg, #240b14, #421423);" title="Vinho Bordô" aria-label="Fundo Vinho Bordô"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="graphite" onclick="selectBgTheme('graphite')" style="background: linear-gradient(135deg, #1b1d21, #2e3238);" title="Cinza Grafite" aria-label="Fundo Cinza Grafite"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="ocean" onclick="selectBgTheme('ocean')" style="background: linear-gradient(135deg, #09203f, #1d4e89);" title="Azul Oceano" aria-label="Fundo Azul Oceano"></button>
+                    <label class="bg-custom-wrapper tv-focusable" title="Escolher cor personalizada" aria-label="Escolher cor personalizada">
+                        <input type="color" id="customBgColorPicker" value="#16213e" oninput="applyCustomBgColor(this.value)">
+                    </label>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -815,6 +892,46 @@
         const binStorageKey = "helenio_jsonbin_id_v2";
         const cursorModeKey = "helenio_tv_cursor_mode_v2";
         const visitorCountKey = "helenio_visitor_count";
+        const bgThemeKey = "helenio_bg_theme_v1";
+
+        const BG_THEMES = {
+            default: {
+                name: 'Azul Noturno',
+                gradient: 'linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%)',
+                card: 'rgba(30, 30, 50, 0.88)',
+                cardHover: 'rgba(45, 45, 75, 0.98)'
+            },
+            black: {
+                name: 'Preto Absoluto',
+                gradient: 'linear-gradient(135deg, #000000 0%, #09090d 50%, #111118 100%)',
+                card: 'rgba(18, 18, 24, 0.92)',
+                cardHover: 'rgba(32, 32, 42, 0.98)'
+            },
+            emerald: {
+                name: 'Verde Esmeralda',
+                gradient: 'linear-gradient(135deg, #061813 0%, #0c2b23 50%, #123e33 100%)',
+                card: 'rgba(14, 42, 35, 0.88)',
+                cardHover: 'rgba(22, 62, 52, 0.98)'
+            },
+            bordeaux: {
+                name: 'Vinho Bordô',
+                gradient: 'linear-gradient(135deg, #1b070e 0%, #300e1b 50%, #441426 100%)',
+                card: 'rgba(46, 16, 28, 0.88)',
+                cardHover: 'rgba(68, 24, 42, 0.98)'
+            },
+            graphite: {
+                name: 'Cinza Grafite',
+                gradient: 'linear-gradient(135deg, #16181c 0%, #24272e 50%, #32363f 100%)',
+                card: 'rgba(36, 39, 46, 0.9)',
+                cardHover: 'rgba(52, 56, 66, 0.98)'
+            },
+            ocean: {
+                name: 'Azul Oceano',
+                gradient: 'linear-gradient(135deg, #071930 0%, #0f3057 50%, #184a82 100%)',
+                card: 'rgba(15, 44, 80, 0.88)',
+                cardHover: 'rgba(24, 66, 118, 0.98)'
+            }
+        };
 
         const FALLBACK_LINK_SVG = `
             <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
@@ -826,6 +943,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             createParticles();
+            initBgTheme();
             initCursorMode();
             atualizarTudo();
             atualizarContadorVisitantes();
@@ -845,6 +963,81 @@
                 }
             }, 250);
         });
+
+        function initBgTheme() {
+            const saved = localStorage.getItem(bgThemeKey);
+            if (!saved) {
+                applyBgTheme('default', false);
+                return;
+            }
+            if (saved.startsWith('#')) {
+                document.getElementById('customBgColorPicker').value = saved;
+                applyCustomBgColor(saved, false);
+            } else if (BG_THEMES[saved]) {
+                applyBgTheme(saved, false);
+            } else {
+                applyBgTheme('default', false);
+            }
+        }
+
+        function selectBgTheme(themeKey) {
+            applyBgTheme(themeKey, true);
+        }
+
+        function applyBgTheme(themeKey, notify = true) {
+            const theme = BG_THEMES[themeKey] || BG_THEMES.default;
+            const root = document.documentElement;
+            root.style.setProperty('--bg-body-gradient', theme.gradient);
+            root.style.setProperty('--bg-card', theme.card);
+            root.style.setProperty('--bg-card-hover', theme.cardHover);
+            localStorage.setItem(bgThemeKey, themeKey);
+
+            document.querySelectorAll('.bg-swatch').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.bg === themeKey);
+            });
+
+            if (notify) {
+                showToast(`Fundo alterado para: ${theme.name}`, 'info');
+            }
+        }
+
+        function applyCustomBgColor(hexColor, notify = true) {
+            const root = document.documentElement;
+            const darker = adjustHexBrightness(hexColor, -35);
+            const cardBg = hexToRgba(adjustHexBrightness(hexColor, 12), 0.88);
+            const cardHover = hexToRgba(adjustHexBrightness(hexColor, 26), 0.96);
+
+            root.style.setProperty('--bg-body-gradient', `linear-gradient(135deg, ${darker} 0%, ${hexColor} 100%)`);
+            root.style.setProperty('--bg-card', cardBg);
+            root.style.setProperty('--bg-card-hover', cardHover);
+            localStorage.setItem(bgThemeKey, hexColor);
+
+            document.querySelectorAll('.bg-swatch').forEach(btn => btn.classList.remove('active'));
+
+            if (notify) {
+                showToast(`Cor de fundo personalizada aplicada (${hexColor.toUpperCase()})`, 'info');
+            }
+        }
+
+        function adjustHexBrightness(hex, amount) {
+            let col = hex.replace('#', '');
+            if (col.length === 3) col = col.split('').map(c => c + c).join('');
+            const num = parseInt(col, 16);
+            const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+            const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amount));
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function hexToRgba(hex, alpha) {
+            let col = hex.replace('#', '');
+            if (col.length === 3) col = col.split('').map(c => c + c).join('');
+            const num = parseInt(col, 16);
+            const r = (num >> 16) & 255;
+            const g = (num >> 8) & 255;
+            const b = num & 255;
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
 
         function syncInputExpandState() {
             const pairs = [
@@ -1023,7 +1216,7 @@
                 const key = e.key;
                 const code = e.keyCode || e.which;
                 const active = document.activeElement;
-                const isTextEditing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+                const isTextEditing = active && (active.tagName === 'INPUT' && active.type !== 'color' || active.tagName === 'TEXTAREA');
 
                 if (isTextEditing) {
                     if (key === 'ArrowDown' || code === 20) {
@@ -1068,7 +1261,12 @@
                         const cursorEl = document.getElementById('tvVirtualCursor');
                         cursorEl.classList.add('clicking');
                         setTimeout(() => cursorEl.classList.remove('clicking'), 150);
-                        currentFocusedElement.click();
+                        const colorInput = currentFocusedElement.querySelector('input[type="color"]');
+                        if (colorInput) {
+                            colorInput.click();
+                        } else {
+                            currentFocusedElement.click();
+                        }
                     }
                     return;
                 }
