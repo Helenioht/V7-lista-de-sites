@@ -868,6 +868,20 @@ h1::after{content:"";display:block;width:132px;height:6px;margin:7px auto 0;bord
   .header-datetime #statusWeekday{font-size:.68rem}
 }
 </style>
+
+<style>
+/* QR Code no canto direito do topo, no mesmo tamanho da foto (68x68). */
+.header-qr{order:3;margin-left:auto;flex:0 0 auto;width:68px;height:68px;display:block;background:#fff;
+  border-radius:14px;box-shadow:0 10px 24px rgba(31,95,145,.22);overflow:hidden}
+.header-qr img{width:100%;height:100%;display:block;object-fit:contain}
+@media(max-width:600px){
+  .header-top{gap:9px}
+  .app-emblem,.header-qr{width:56px;height:56px}
+  .profile-ring{width:66px;height:66px}
+  .header-datetime{padding:7px 9px}
+  .header-datetime .datetime-line{gap:8px;font-size:.8rem}
+}
+</style>
 </head>
 <body class="highlight-enabled">
     <!-- CURSOR VIRTUAL DESENHADO NA TELA (APARECE EM QUALQUER TV) -->
@@ -925,6 +939,9 @@ h1::after{content:"";display:block;width:132px;height:6px;margin:7px auto 0;bord
                     <span class="time-line"><i class="fas fa-clock"></i><span id="statusTime">04:13:13</span></span>
                 </span>
             </div>
+            <a class="header-qr tv-focusable" href="https://helenioht.github.io/V7-lista-de-sites/" target="_blank" rel="noopener" title="QR Code da página Sites Preferidos" aria-label="Abrir a página Sites Preferidos pelo QR Code">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuIAAALiAQMAAACmLSF8AAAABlBMVEUSNVv///+eCoMYAAADNUlEQVR42u3dQW7bMBAFUKI5gI6kq+tIOoABFa5jejik0gKmskgfV47tvIU3H0POUOW4cG2FTqfT6XQ6nU6n0+l0Op1Op9PpdDqd/t/opV0fz/dv97/WY3+8s70+2l8v2rVW/Ve5ctHpdDr9Z+oxm9ZXZv3JnfvHyz2bakg9sqmEtAqx1TuyiU6n0+lvZ9Pe5E6tiZpI+qykQmzVICvPtJJNdDqdTr8mm0IAbfFfPjf3lma7TzbR6XQ6/ZuyqY2k+p30X7KJTqfT6VdlU3veNDpmGoWU8yY6nU6nX5VN4yrpX160SzbR6XQ6fU429St9p54ulaYFYv2iQ93vTqfT6fT3sqm2N4S6qT9Uqi0QIb/6hnPZRKfT6fQ52RQiKY81Lc8kCq3jpdsS/FA30el0On1eNjWRFMaa2oa9NQZZSbHVfcfvTqfT6fT36qZw+9CSusrDoNPSfLnuBI5OoGQTnU6n0+dlUy6pSiyg4r5fP/FkT49Op9Pps7Lp7Ga8YedDKJdCJSWb6HQ6nT45m0o8OaoB1MbWlprxxleUyyY6nU6nz6ubStPeEG52LWfTTKed57KJTqfT6RPqpvpOboEYXUy0d9ZiT49Op9PpM7Mptd4dZ/eQL+lpg8fgFiPZRKfT6fRZdVN+7MXaHUWtcRq3tkncumc8ySY6nU6nz6ibti6Ajq/Om9oWiCHod6fT6XT6pLqpX3maaTTWtLlPj06n0+mzs2lNIdXURP11EKNo0wtBp9Pp9MnZ1HY1NO15XZ9DrJJuqbaSTXQ6nU6fl02lO2Yqj7jpB2z3dHlRKeab6HQ6nT45m+qm3Fb69oZRo3g+nLKnR6fT6fSp2fTX596e5Nc6LLtkE51Op9Pn1E1hxfv00lZeSfNN/SmVbKLT6XT6nGzKs0tnz2/qWyA8W5BOp9PpV2VTmF3KXXklpVV/n54+PTqdTqd/SzbtKXdKvKqoHYbq6y/ZRKfT6fTJ2dScNy1prCnfB6tuotPpdPol2ZTPm0rXC7GdX/pal2yi0+l0+qxsalbsyks9eLfmGU959lafHp1Op9NnZdMFa6PT6XQ6nU6n0+l0Op1Op9PpdDqdTqf/dP03I2bfd98cDGQAAAAASUVORK5CYII=" alt="QR Code para https://helenioht.github.io/V7-lista-de-sites/">
+            </a>
         </div>
         <h1>Sites Preferidos Helenio</h1>
         <p class="subtitle">Seus links favoritos, sempre a mão</p>
