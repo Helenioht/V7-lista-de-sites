@@ -143,6 +143,39 @@
             margin-top: 1px;
         }
 
+        /* FAIXA SUPERIOR DE DATA, DIA, HORA E TEMPERATURA (SEM COMPETIR COM OS ESPAÇOS) */
+        .top-status-bar {
+            width: 100%;
+            max-width: 960px;
+            margin: 10px auto 0 auto;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.76rem;
+            color: var(--gold-light);
+        }
+        .status-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .status-group i {
+            color: var(--gold);
+            font-size: 0.75rem;
+        }
+        .status-sep {
+            color: var(--text-dim);
+            user-select: none;
+        }
+
         .top-controls {
             display: flex;
             justify-content: center;
@@ -705,6 +738,18 @@
         }
         .footer i { color: var(--danger); }
 
+        @media (max-width: 600px) {
+            .top-status-bar {
+                justify-content: center;
+                gap: 6px 10px;
+                padding: 6px 10px;
+                font-size: 0.72rem;
+            }
+            .status-sep {
+                display: none;
+            }
+        }
+
         @media (max-width: 480px) {
             h1 { font-size: 1.6rem; }
             .input-wrapper { flex: 1 1 120px; min-width: 110px; }
@@ -766,6 +811,28 @@
         </div>
         <h1>Sites Preferidos Helenio</h1>
         <p class="subtitle">Seus links favoritos, sempre a mão</p>
+
+        <div class="top-status-bar" aria-label="Data, dia da semana, hora e temperatura em Divinópolis-MG">
+            <span class="status-group">
+                <i class="fas fa-calendar-day"></i>
+                <span id="statusWeekday">quinta-feira</span>
+            </span>
+            <span class="status-sep">•</span>
+            <span class="status-group">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="statusDate">17/12/2026</span>
+            </span>
+            <span class="status-sep">•</span>
+            <span class="status-group">
+                <i class="fas fa-clock"></i>
+                <span id="statusTime">03:18:00</span>
+            </span>
+            <span class="status-sep">•</span>
+            <span class="status-group">
+                <i class="fas fa-temperature-half"></i>
+                <span>Divinópolis-MG: <strong id="statusTemp">21°C</strong></span>
+            </span>
+        </div>
 
         <div class="top-controls">
             <div class="visitor-badge">
@@ -947,6 +1014,8 @@
             createParticles();
             initBgTheme();
             initCursorMode();
+            startTopStatusClock();
+            fetchDivinopolisTemperature();
             atualizarTudo();
             atualizarContadorVisitantes();
             setupRemoteControlNavigation();
@@ -965,6 +1034,67 @@
                 }
             }, 250);
         });
+
+        function startTopStatusClock() {
+            const updateClock = () => {
+                const now = new Date();
+                const weekdayEl = document.getElementById('statusWeekday');
+                const dateEl = document.getElementById('statusDate');
+                const timeEl = document.getElementById('statusTime');
+
+                if (weekdayEl) {
+                    weekdayEl.textContent = now.toLocaleDateString('pt-BR', {
+                        weekday: 'long',
+                        timeZone: 'America/Sao_Paulo'
+                    });
+                }
+                if (dateEl) {
+                    dateEl.textContent = now.toLocaleDateString('pt-BR', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        timeZone: 'America/Sao_Paulo'
+                    });
+                }
+                if (timeEl) {
+                    timeEl.textContent = now.toLocaleTimeString('pt-BR', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false,
+                        timeZone: 'America/Sao_Paulo'
+                    });
+                }
+            };
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        async function fetchDivinopolisTemperature() {
+            const tempEl = document.getElementById('statusTemp');
+            if (!tempEl) return;
+
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 6000);
+                const resp = await fetch(
+                    'https://api.open-meteo.com/v1/forecast?latitude=-20.1389&longitude=-44.8839&current=temperature_2m&timezone=America%2FSao_Paulo',
+                    { signal: controller.signal }
+                );
+                clearTimeout(timeout);
+                if (!resp.ok) return;
+                const data = await resp.json();
+                const currentTemp = data && data.current && typeof data.current.temperature_2m === 'number'
+                    ? Math.round(data.current.temperature_2m)
+                    : null;
+                if (currentTemp !== null) {
+                    tempEl.textContent = `${currentTemp}°C`;
+                }
+            } catch (_) {
+                // Mantém temperatura atual exibida
+            }
+        }
 
         function initBgTheme() {
             const saved = localStorage.getItem(bgThemeKey);
