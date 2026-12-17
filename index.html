@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sites Preferidos Helenio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316213e'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpolygon points='32,16 37,27 49,28 40,36 43,48 32,41 21,48 24,36 15,28 27,27' fill='%23D4AF37'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F5E7B2;
+            --gold-dark: #B8960C;
+            --gold-glow: rgba(212, 175, 55, 0.35);
+            --bg-main: #0f0f1a;
+            --bg-body-gradient: linear-gradient(135deg, #dff4ff 0%, #b8ecff 48%, #fff3c4 100%);
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-card-hover: rgba(255, 255, 255, 0.97);
+            --bg-input: rgba(255, 255, 255, 0.06);
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --border: rgba(212, 175, 55, 0.25);
+            --text-main: #e8e6e3;
+            --text-muted: #a0a0b0;
+            --text-dim: #6b6b7b;
+            --shadow: 0 8px 32px rgba(0,0,0,0.45);
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-body-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            padding: 14px 10px 50px 10px;
+            position: relative;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        /* CURSOR VIRTUAL REAL (VISÍVEL NA TV E NO PC) */
+        #tvVirtualCursor {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-4px, -4px);
+            transition: top 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                        left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.2s ease,
+                        transform 0.1s ease;
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+            display: block;
+        }
+        #tvVirtualCursor.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #tvVirtualCursor.clicking {
+            transform: translate(-4px, -4px) scale(0.82);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: float 15s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.25; }
+            90% { opacity: 0.25; }
+            50% { transform: translateY(-10vh) rotate(180deg); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .app-emblem {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #252542 0%, #141426 100%);
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.35), 0 4px 12px rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-emblem img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .profile-ring {
+            position: absolute;
+            top: -5px; left: -5px;
+            width: 78px; height: 78px;
+            border: 2px solid transparent;
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold);
+            font-size: 2rem;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: 1px;
+        }
+
+        /* FAIXA SUPERIOR DE DATA, DIA, HORA E TEMPERATURA (SEM COMPETIR COM OS ESPAÇOS) */
+        .top-status-bar {
+            width: 100%;
+            max-width: 960px;
+            margin: 10px auto 0 auto;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.76rem;
+            color: var(--gold-light);
+        }
+        .status-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .status-group i {
+            color: var(--gold);
+            font-size: 0.75rem;
+        }
+        .status-sep {
+            color: var(--text-dim);
+            user-select: none;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .visitor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--border);
+            color: var(--gold-light);
+            font-size: 0.74rem;
+            font-weight: 500;
+        }
+        .visitor-badge i { color: var(--gold); }
+
+        .cursor-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border);
+            color: var(--gold-light);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .cursor-toggle-btn.active {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: var(--gold);
+            color: #fff;
+        }
+        .cursor-toggle-btn i { color: var(--gold); }
+
+        /* SELETOR DE COR DE FUNDO */
+        .bg-picker-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border);
+            color: var(--gold-light);
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+        .bg-picker-badge i { color: var(--gold); }
+        .bg-swatches {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .bg-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .bg-swatch:hover {
+            transform: scale(1.18);
+            border-color: var(--gold);
+        }
+        .bg-swatch.active {
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.85);
+            transform: scale(1.15);
+        }
+        .bg-custom-wrapper {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px dashed var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: conic-gradient(from 0deg, #ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
+        }
+        .bg-custom-wrapper input[type="color"] {
+            position: absolute;
+            inset: -4px;
+            width: 26px;
+            height: 26px;
+            opacity: 0;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* REALCE DE FOCO PARA CONTROLE REMOTO DA TV */
+        body.highlight-enabled .tv-focusable:focus,
+        body.highlight-enabled .tv-focused,
+        body.highlight-enabled button:focus,
+        body.highlight-enabled input:focus,
+        body.highlight-enabled textarea:focus {
+            outline: 3px solid #FFD700 !important;
+            outline-offset: 2px !important;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.75) !important;
+        }
+
+        body.highlight-enabled .icon-card.tv-focused,
+        body.highlight-enabled .icon-card:focus {
+            background: var(--bg-card-hover) !important;
+            border-color: #FFD700 !important;
+            transform: translateY(-2px) scale(1.03) !important;
+        }
+        body.highlight-enabled .icon-card.tv-focused .icon-actions,
+        body.highlight-enabled .icon-card:focus .icon-actions {
+            opacity: 1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* JANELA DE INSERÇÃO COMPACTA COM CAMPOS EXPANSÍVEIS AO USAR */
+        .form-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .links-container, .backup-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            font-size: 0.78rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .links-title, .backup-title {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .input-wrapper {
+            flex: 0.65 1 110px;
+            min-width: 95px;
+            position: relative;
+            transition: flex 0.2s ease, min-width 0.2s ease;
+        }
+        .input-wrapper:focus-within,
+        .input-wrapper.expanded {
+            flex: 2.2 1 240px;
+            min-width: 210px;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 0.74rem;
+            pointer-events: none;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 6px 8px 6px 25px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            transition: padding 0.2s ease, font-size 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .input-wrapper:focus-within input,
+        .input-wrapper.expanded input,
+        .input-group input.tv-focused {
+            padding: 9px 10px 9px 28px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.11);
+            border-color: var(--gold);
+        }
+
+        /* BOTÃO SALVAR COMPACTO */
+        .btn-primary {
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: #0f0f1a;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            width: auto;
+            flex: 0 0 auto;
+        }
+        .btn-primary i {
+            font-size: 0.74rem;
+        }
+
+        .links-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .links-header .links-title { margin-bottom: 0; }
+
+        /* BOTÕES COMPACTOS DE ROLAGEM DA GRADE */
+        .scroll-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .scroll-btn {
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+            border-radius: 6px;
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            font-size: 0.74rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .scroll-btn:hover {
+            background: var(--gold);
+            color: #0f0f1a;
+        }
+
+        /* GRADE E CARTÕES COMPACTOS PARA EXIBIR MAIS ITENS */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            gap: 10px;
+            max-height: 66vh;
+            overflow-y: auto;
+            padding: 6px;
+            scrollbar-width: auto;
+            scrollbar-color: var(--gold) rgba(15, 15, 26, 0.8);
+            scroll-behavior: smooth;
+        }
+        .links-grid::-webkit-scrollbar { width: 10px; }
+        .links-grid::-webkit-scrollbar-track { background: rgba(15, 15, 26, 0.9); border-radius: 6px; }
+        .links-grid::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 6px;
+        }
+
+        .icon-card {
+            background: rgba(20, 20, 35, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 6px 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+        }
+        .icon-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .icon-favicon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(212, 175, 55, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .icon-favicon svg { width: 20px; height: 20px; }
+        .icon-favicon img { width: 22px; height: 22px; border-radius: 4px; object-fit: contain; }
+
+        .icon-name {
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 600;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+        .icon-url {
+            color: var(--text-dim);
+            font-size: 0.65rem;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .icon-actions {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            display: flex;
+            gap: 2px;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+            background: rgba(15, 15, 26, 0.94);
+            border-radius: 5px;
+            padding: 2px;
+            border: 1px solid var(--border);
+        }
+        .icon-card:hover .icon-actions { opacity: 1; }
+
+        .btn-icon-sm {
+            width: 20px; height: 20px;
+            border-radius: 4px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+        }
+        .btn-icon-sm:hover { background: rgba(255,255,255,0.12); color: var(--gold); }
+        .btn-icon-sm.delete:hover { background: rgba(231, 76, 60, 0.25); color: var(--danger); }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-dim);
+            font-size: 0.86rem;
+        }
+        .empty-state svg { width: 38px; height: 38px; margin-bottom: 8px; }
+
+        .backup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .backup-header .backup-title { margin-bottom: 0; }
+
+        .backup-status {
+            font-size: 0.76rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(46, 204, 113, 0.12);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .backup-status.offline { background: rgba(231, 76, 60, 0.12); color: var(--danger); }
+
+        .backup-input-group { position: relative; margin-bottom: 10px; }
+        .backup-input-group textarea {
+            width: 100%;
+            height: 44px;
+            padding: 10px 40px 10px 10px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-main);
+            resize: none;
+            font-family: 'Inter', monospace;
+        }
+        .backup-input-group .copy-btn {
+            position: absolute;
+            right: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px; height: 28px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .backup-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-action {
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            background: var(--bg-input);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+        .btn-action.primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: #0f0f1a;
+            border: none;
+        }
+        .btn-action.danger { border-color: rgba(231, 76, 60, 0.4); color: var(--danger); }
+
+        /* BARRA FLUTUANTE COMPACTA */
+        .floating-scroll-pad {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: rgba(15, 15, 26, 0.82);
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+            opacity: 0.72;
+            transition: opacity 0.2s ease;
+        }
+        .floating-scroll-pad:hover,
+        .floating-scroll-pad:focus-within {
+            opacity: 1;
+        }
+        .floating-scroll-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--gold-light);
+            font-size: 0.76rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .floating-scroll-btn:hover {
+            background: var(--gold);
+            color: #0f0f1a;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+            max-width: 320px;
+        }
+        .toast.success i { color: var(--success); }
+        .toast.error i { color: var(--danger); }
+        .toast.info i { color: var(--gold); }
+        .toast-text { font-size: 0.82rem; color: var(--text-main); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px;
+            max-width: 380px;
+            width: 90%;
+            border: 1px solid var(--gold);
+        }
+        .modal-title { font-size: 1.05rem; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
+        .modal-text { font-size: 0.9rem; color: var(--text-main); margin-bottom: 18px; line-height: 1.45; }
+        .modal-buttons { display: flex; gap: 10px; justify-content: flex-end; }
+
+        .footer {
+            text-align: center;
+            margin-top: 14px;
+            padding: 8px;
+            color: var(--text-dim);
+            font-size: 0.76rem;
+        }
+        .footer i { color: var(--danger); }
+
+        @media (max-width: 600px) {
+            .top-status-bar {
+                justify-content: center;
+                gap: 6px 10px;
+                padding: 6px 10px;
+                font-size: 0.72rem;
+            }
+            .status-sep {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            .input-wrapper { flex: 1 1 120px; min-width: 110px; }
+            .input-wrapper:focus-within,
+            .input-wrapper.expanded { flex: 1 1 100%; min-width: 100%; }
+            .btn-primary { width: auto; justify-content: center; }
+            .icon-actions { opacity: 1; }
+            .links-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+        }
+    </style>
+
+<style>
+/* Correção do cabeçalho: data antes da foto, hora depois da foto e temperatura compacta. */
+.header-top{display:grid;grid-template-columns:minmax(110px,1fr) auto minmax(110px,1fr);align-items:center;gap:16px;max-width:960px;margin:0 auto 8px}
+.header-date{text-align:right;color:var(--gold-light);line-height:1.25;min-width:0}
+.header-date #statusWeekday{display:block;font-size:.76rem;color:var(--text-muted);text-transform:capitalize}
+.header-date .date-line{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:700;white-space:nowrap}
+.header-time{text-align:left;color:var(--gold-light);font-size:.95rem;font-weight:700;white-space:nowrap}
+.header-time i{margin-right:6px}
+.header .profile-wrapper{margin-bottom:0}
+.header .top-status-bar{width:fit-content;max-width:calc(100% - 24px);margin:9px auto 0;padding:5px 12px;justify-content:center;flex-wrap:nowrap;white-space:nowrap}
+.header .top-status-bar .status-group{white-space:nowrap}
+@media(max-width:600px){
+  .header-top{grid-template-columns:minmax(82px,1fr) auto minmax(82px,1fr);gap:9px}
+  .header-date #statusWeekday{font-size:.66rem}
+  .header-date .date-line,.header-time{font-size:.8rem}
+  .header .top-status-bar{font-size:.72rem;padding:5px 9px}
+}
+</style>
+
+<style>
+/* Visual alegre: claro, colorido e moderno, sem clima fúnebre. */
+:root{
+  --gold:#ff6b4a; --gold-light:#12355b; --gold-dark:#e8502f;
+  --gold-glow:rgba(255,107,74,.28); --bg-main:#eaf7ff;
+  --bg-input:#ffffff; --border:rgba(18,53,91,.16);
+  --text-main:#17324f; --text-muted:#526b82; --text-dim:#71879a;
+  --shadow:0 10px 28px rgba(31,95,145,.16); --radius:18px; --radius-sm:12px;
+}
+body{color:var(--text-main)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background:
+   radial-gradient(circle at 8% 12%,rgba(255,107,74,.28) 0 7px,transparent 8px),
+   radial-gradient(circle at 92% 18%,rgba(0,184,169,.30) 0 9px,transparent 10px),
+   radial-gradient(circle at 84% 78%,rgba(255,193,7,.34) 0 8px,transparent 9px),
+   radial-gradient(circle at 12% 86%,rgba(124,92,255,.24) 0 8px,transparent 9px)}
+.header-top{margin-top:4px}
+.header-date,.header-time{background:rgba(255,255,255,.86);border:1px solid rgba(18,53,91,.12);
+  border-radius:16px;padding:8px 12px;box-shadow:0 8px 20px rgba(31,95,145,.13);color:#12355b}
+.header-date #statusWeekday{color:#007f76;font-weight:700}
+.header-date .date-line i{color:#ff6b4a}.header-time i{color:#0077b6}
+.profile-ring{border-top-color:#ff6b4a;border-right-color:#ffc107;border-bottom-color:#00b8a9;border-left-color:#7c5cff;
+  animation-duration:14s;filter:drop-shadow(0 4px 8px rgba(31,95,145,.22))}
+.app-emblem{border-radius:30%;background:#fff;border:4px solid #fff;
+  box-shadow:0 12px 28px rgba(31,95,145,.28),0 0 0 3px rgba(0,184,169,.35)}
+.app-emblem img{border-radius:26%}
+h1{font-family:'Inter',sans-serif;font-weight:850;letter-spacing:-.5px;color:#12355b;text-shadow:none;margin-top:10px}
+h1::after{content:"";display:block;width:132px;height:6px;margin:7px auto 0;border-radius:99px;
+  background:linear-gradient(90deg,#ff6b4a,#ffc107,#00b8a9,#0077b6)}
+.subtitle{color:#526b82;font-size:.9rem;margin-top:7px}
+.header .top-status-bar{background:#fff7cc;border:1px solid #f2d16b;color:#6b4e00;
+  box-shadow:0 7px 18px rgba(181,137,0,.16);font-weight:700}
+.header .top-status-bar i{color:#f59e0b}
+.visitor-badge,.cursor-toggle-btn,.bg-picker-badge{background:rgba(255,255,255,.88);color:#24506f;
+  border-color:rgba(18,53,91,.14);box-shadow:0 5px 14px rgba(31,95,145,.10)}
+.visitor-badge i{color:#7c5cff}.cursor-toggle-btn i{color:#0077b6}.bg-picker-badge i{color:#ff6b4a}
+.bg-swatch{border-color:rgba(18,53,91,.28)}
+.bg-swatch.active{border-color:#12355b;box-shadow:0 0 0 3px rgba(255,193,7,.65)}
+.bg-custom-wrapper{border-color:#00a99a}
+.form-card,.backup-card{background:var(--bg-card);border-color:rgba(18,53,91,.13);box-shadow:var(--shadow)}
+.form-title,.backup-title,.links-title{color:#12355b}
+.form-title i{color:#ff6b4a}.backup-title i{color:#0077b6}.links-title i{color:#00a99a}
+.input-wrapper input,.backup-input-group input{background:#fff!important;color:#17324f!important;
+  border:1.5px solid rgba(18,53,91,.20)!important;border-radius:12px!important}
+.input-wrapper input::placeholder,.backup-input-group input::placeholder{color:#8296a8!important}
+.input-wrapper input:focus,.backup-input-group input:focus{outline:3px solid rgba(0,184,169,.28)!important;border-color:#00a99a!important}
+.btn-primary{background:linear-gradient(135deg,#0077b6,#00b8a9)!important;color:#fff!important;
+  border-radius:12px;box-shadow:0 8px 18px rgba(0,119,182,.25)}
+.btn-action{background:#fff;color:#24506f;border-color:rgba(18,53,91,.18);border-radius:12px}
+.btn-action.primary{background:#e8f7ff;color:#006ba8}
+.btn-action.danger{background:#fff0ed;color:#c93a22}
+.icon-card{background:rgba(255,255,255,.92);border:1px solid rgba(18,53,91,.13);border-top:5px solid #00b8a9;
+  border-radius:16px;box-shadow:0 8px 20px rgba(31,95,145,.13)}
+.icon-card:nth-child(4n+2){border-top-color:#ff6b4a}
+.icon-card:nth-child(4n+3){border-top-color:#ffc107}
+.icon-card:nth-child(4n+4){border-top-color:#7c5cff}
+.icon-card:hover,.icon-card.tv-focused{background:#fff;transform:translateY(-4px);
+  box-shadow:0 14px 28px rgba(31,95,145,.20);border-color:rgba(0,119,182,.38)}
+.icon-favicon{background:#e8f7ff;border-color:rgba(0,119,182,.18);border-radius:12px}
+.icon-name{color:#17324f}.icon-url{color:#71879a}
+.btn-icon-sm{color:#526b82}.btn-icon-sm:hover{background:#e8f7ff;color:#0077b6}
+.btn-icon-sm.delete:hover{background:#fff0ed;color:#c93a22}
+.scroll-btn{background:#fff;border-color:rgba(18,53,91,.18);color:#0077b6}
+.backup-status{background:#e6f8f3;color:#007f76}
+.footer{color:#526b82}.footer i{color:#ff6b4a}
+.modal{background:#fff;color:#17324f}.modal-title{color:#12355b}.modal-text{color:#526b82}
+.particle{background:#ff6b4a}
+@media(max-width:600px){.header-date,.header-time{padding:7px 8px;border-radius:13px}h1{font-size:1.75rem}}
+</style>
+</head>
+<body class="highlight-enabled">
+    <!-- CURSOR VIRTUAL DESENHADO NA TELA (APARECE EM QUALQUER TV) -->
+    <div id="tvVirtualCursor" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 3 L31 17 L18 20 L13 33 Z" fill="#FFD700" stroke="#0f0f1a" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="5" cy="3" r="3" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <div class="particles" id="particles"></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Teclas Flutuantes Compactas de Rolagem da Página -->
+    <div class="floating-scroll-pad" title="Rolagem da Página">
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('top')" title="Topo da Página" aria-label="Topo da Página">
+            <i class="fas fa-angle-double-up"></i>
+        </button>
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('up')" title="Rolar para Cima" aria-label="Rolar para Cima">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('down')" title="Rolar para Baixo" aria-label="Rolar para Baixo">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <button class="floating-scroll-btn tv-focusable" onclick="scrollPage('bottom')" title="Final da Página" aria-label="Final da Página">
+            <i class="fas fa-angle-double-down"></i>
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-title" id="modalTitle">Confirmar</div>
+            <div class="modal-text" id="modalText">Tem certeza?</div>
+            <div class="modal-buttons">
+                <button class="btn-action tv-focusable" id="modalCancelBtn" onclick="closeModal()">Cancelar</button>
+                <button class="btn-action danger tv-focusable" id="modalConfirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="header-top">
+            <div class="header-date" aria-label="Dia da semana e data">
+                <span id="statusWeekday">quinta-feira</span>
+                <span class="date-line"><i class="fas fa-calendar-alt"></i><span id="statusDate">17/12/26</span></span>
+            </div>
+            <div class="profile-wrapper">
+            <div class="profile-ring"></div>
+            <div class="app-emblem" title="Foto do perfil">
+                <img src="https://i.ibb.co/VpvZ90tV/IMG-20260714-173055.jpg"
+                     alt="Foto do perfil"
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color:#D4AF37;font-size:11px&quot;>Imagem indisponível</span>';">
+            </div>
+            </div>
+            <div class="header-time" aria-label="Hora atual">
+                <i class="fas fa-clock"></i><span id="statusTime">03:18:00</span>
+            </div>
+        </div>
+        <h1>Sites Preferidos Helenio</h1>
+        <p class="subtitle">Seus links favoritos, sempre a mão</p>
+
+        <div class="top-status-bar" aria-label="Temperatura em Divinópolis-MG">
+            <span class="status-group">
+                <i class="fas fa-temperature-half"></i>
+                <span>Divinópolis-MG: <strong id="statusTemp">21°C</strong></span>
+            </span>
+        </div>
+
+        <div class="top-controls">
+            <div class="visitor-badge">
+                <i class="fas fa-eye"></i>
+                <span>Visitantes: <strong id="visitorCount">0</strong></span>
+            </div>
+            <button id="cursorToggleBtn" class="cursor-toggle-btn active tv-focusable" onclick="cycleCursorMode()" title="Alternar modo de cursor e destaque na tela da TV">
+                <i class="fas fa-location-arrow"></i>
+                <span id="cursorModeLabel">Cursor TV: Seta + Foco</span>
+            </button>
+            <div class="bg-picker-badge" title="Escolher cor de fundo">
+                <i class="fas fa-palette"></i>
+                <span>Fundo:</span>
+                <div class="bg-swatches" id="bgSwatches">
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="default" onclick="selectBgTheme('default')" style="background: linear-gradient(135deg, #7dd3fc, #fde68a);" title="Céu Alegre (Padrão)" aria-label="Fundo Céu Alegre"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="black" onclick="selectBgTheme('black')" style="background: linear-gradient(135deg, #fb923c, #f9a8d4);" title="Coral Vivo" aria-label="Fundo Coral Vivo"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="emerald" onclick="selectBgTheme('emerald')" style="background: linear-gradient(135deg, #86efac, #fde68a);" title="Verde Primavera" aria-label="Fundo Verde Primavera"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="bordeaux" onclick="selectBgTheme('bordeaux')" style="background: linear-gradient(135deg, #f9a8d4, #c4b5fd);" title="Rosa Festa" aria-label="Fundo Rosa Festa"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="graphite" onclick="selectBgTheme('graphite')" style="background: linear-gradient(135deg, #c4b5fd, #93c5fd);" title="Lilás Claro" aria-label="Fundo Lilás Claro"></button>
+                    <button type="button" class="bg-swatch tv-focusable" data-bg="ocean" onclick="selectBgTheme('ocean')" style="background: linear-gradient(135deg, #67e8f9, #60a5fa);" title="Azul Piscina" aria-label="Fundo Azul Piscina"></button>
+                    <label class="bg-custom-wrapper tv-focusable" title="Escolher cor personalizada" aria-label="Escolher cor personalizada">
+                        <input type="color" id="customBgColorPicker" value="#7dd3fc" oninput="applyCustomBgColor(this.value)">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+            <div class="form-title">
+                <i class="fas fa-plus-circle"></i>
+                <span id="formTitleText">Adicionar Novo Link</span>
+            </div>
+            <div class="input-group">
+                <div class="input-wrapper" id="siteNameWrapper">
+                    <i class="fas fa-tag"></i>
+                    <input type="text" id="siteName" class="tv-focusable" placeholder="Novo site" oninput="syncInputExpandState()" onfocus="syncInputExpandState()" onblur="syncInputExpandState()" onkeypress="handleEnter(event)">
+                </div>
+                <div class="input-wrapper" id="siteUrlWrapper">
+                    <i class="fas fa-link"></i>
+                    <input type="text" id="siteUrl" class="tv-focusable" placeholder="Novo endereço" oninput="syncInputExpandState()" onfocus="syncInputExpandState()" onblur="syncInputExpandState()" onkeypress="handleEnter(event)">
+                </div>
+                <button onclick="saveLink()" class="btn-primary tv-focusable" id="saveBtn">
+                    <i class="fas fa-save"></i>
+                    <span id="saveBtnText">Salvar</span>
+                </button>
+                <button onclick="cancelEdit()" class="btn-action tv-focusable" id="cancelBtn" style="display:none;">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+            </div>
+        </div>
+
+        <div class="links-container">
+            <div class="links-header">
+                <div class="links-title">
+                    <i class="fas fa-th-large"></i>
+                    Meus Links
+                </div>
+                <div class="scroll-controls" role="toolbar" aria-label="Rolagem dos links">
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('top')" title="Rolar Lista ao Topo" aria-label="Rolar Lista ao Topo">
+                        <i class="fas fa-angle-double-up"></i>
+                    </button>
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('up')" title="Rolar Lista para Cima" aria-label="Rolar Lista para Cima">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('down')" title="Rolar Lista para Baixo" aria-label="Rolar Lista para Baixo">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <button class="scroll-btn tv-focusable" onclick="scrollGrid('bottom')" title="Rolar Lista ao Final" aria-label="Rolar Lista ao Final">
+                        <i class="fas fa-angle-double-down"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="linksGrid" class="links-grid"></div>
+        </div>
+
+        <div class="backup-card">
+            <div class="backup-header">
+                <div class="backup-title">
+                    <i class="fas fa-cloud"></i>
+                    Backup e Restauração
+                </div>
+                <span class="backup-status" id="backupStatus">
+                    <i class="fas fa-check-circle"></i> Pronto
+                </span>
+            </div>
+            <div class="backup-input-group">
+                <textarea id="backupCode" class="tv-focusable" placeholder="Cole o código de backup ou ID da nuvem aqui..."></textarea>
+                <button class="copy-btn tv-focusable" onclick="copyBackupCode()" title="Copiar">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+            <div class="backup-buttons">
+                <button class="btn-action tv-focusable" onclick="generateBackup()">
+                    <i class="fas fa-download"></i> Gerar Local
+                </button>
+                <button class="btn-action tv-focusable" onclick="restoreBackup()">
+                    <i class="fas fa-upload"></i> Restaurar Local
+                </button>
+                <button class="btn-action primary tv-focusable" onclick="uploadToCloud()">
+                    <i class="fas fa-cloud-upload-alt"></i> Enviar Nuvem
+                </button>
+                <button class="btn-action primary tv-focusable" onclick="downloadFromCloud()">
+                    <i class="fas fa-cloud-download-alt"></i> Baixar Nuvem
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Feito com <i class="fas fa-heart"></i> para Helenio</p>
+    </footer>
+
+    <script>
+        let links = JSON.parse(localStorage.getItem('helenio_links')) || [];
+        let editIndex = -1;
+        let cursorMode = 'both';
+        let currentFocusedElement = null;
+        let isOpeningLink = false;
+        let lastReturnTime = 0;
+
+        const accessKey = "$2a$10$2mb4H4dgLL.wNPfOOlhHC.7U52SGPzX5y.ZAqMuQxAa55qp/npPGO";
+        const defaultBinId = "6adba7a4ffd5d160538685ea";
+        const binStorageKey = "helenio_jsonbin_id_v2";
+        const cursorModeKey = "helenio_tv_cursor_mode_v2";
+        const visitorCountKey = "helenio_visitor_count";
+        const bgThemeKey = "helenio_bg_theme_v1";
+
+        const BG_THEMES = {
+            default: {
+                name: 'Céu Alegre',
+                gradient: 'linear-gradient(135deg, #dff4ff 0%, #b8ecff 48%, #fff3c4 100%)',
+                card: 'rgba(255, 255, 255, 0.88)',
+                cardHover: 'rgba(255, 255, 255, 0.97)'
+            },
+            black: {
+                name: 'Coral Vivo',
+                gradient: 'linear-gradient(135deg, #ffe3d3 0%, #ffd6e8 52%, #fff7cc 100%)',
+                card: 'rgba(255, 255, 255, 0.88)',
+                cardHover: 'rgba(255, 255, 255, 0.97)'
+            },
+            emerald: {
+                name: 'Verde Primavera',
+                gradient: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 52%, #fef9c3 100%)',
+                card: 'rgba(255, 255, 255, 0.88)',
+                cardHover: 'rgba(255, 255, 255, 0.97)'
+            },
+            bordeaux: {
+                name: 'Rosa Festa',
+                gradient: 'linear-gradient(135deg, #ffe4f1 0%, #ffd6e8 52%, #e0e7ff 100%)',
+                card: 'rgba(255, 255, 255, 0.88)',
+                cardHover: 'rgba(255, 255, 255, 0.97)'
+            },
+            graphite: {
+                name: 'Lilás Claro',
+                gradient: 'linear-gradient(135deg, #ede9fe 0%, #dbeafe 52%, #fce7f3 100%)',
+                card: 'rgba(255, 255, 255, 0.88)',
+                cardHover: 'rgba(255, 255, 255, 0.97)'
+            },
+            ocean: {
+                name: 'Azul Piscina',
+                gradient: 'linear-gradient(135deg, #cffafe 0%, #bae6fd 52%, #dbeafe 100%)',
+                card: 'rgba(255, 255, 255, 0.88)',
+                cardHover: 'rgba(255, 255, 255, 0.97)'
+            }
+        };
+
+        const FALLBACK_LINK_SVG = `
+            <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#D4AF37" stroke-width="2.4"/>
+                <ellipse cx="18" cy="18" rx="6.5" ry="14" fill="none" stroke="#F5E7B2" stroke-width="1.8"/>
+                <line x1="4" y1="18" x2="32" y2="18" stroke="#D4AF37" stroke-width="1.8"/>
+            </svg>
+        `;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initBgTheme();
+            initCursorMode();
+            startTopStatusClock();
+            fetchDivinopolisTemperature();
+            atualizarTudo();
+            atualizarContadorVisitantes();
+            setupRemoteControlNavigation();
+            syncInputExpandState();
+
+            const inicialId = localStorage.getItem(binStorageKey) || defaultBinId;
+            if (inicialId && isValidBinId(inicialId.trim())) {
+                document.getElementById('backupCode').value = inicialId.trim();
+            }
+
+            setTimeout(() => {
+                const firstCard = document.querySelector('#linksGrid .icon-card');
+                const firstFocusable = firstCard || document.querySelector('.tv-focusable');
+                if (firstFocusable) {
+                    setTvFocus(firstFocusable);
+                }
+            }, 250);
+        });
+
+        function startTopStatusClock() {
+            const updateClock = () => {
+                const now = new Date();
+                const weekdayEl = document.getElementById('statusWeekday');
+                const dateEl = document.getElementById('statusDate');
+                const timeEl = document.getElementById('statusTime');
+
+                if (weekdayEl) {
+                    weekdayEl.textContent = now.toLocaleDateString('pt-BR', {
+                        weekday: 'long',
+                        timeZone: 'America/Sao_Paulo'
+                    });
+                }
+                if (dateEl) {
+                    dateEl.textContent = now.toLocaleDateString('pt-BR', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: '2-digit',
+                        timeZone: 'America/Sao_Paulo'
+                    });
+                }
+                if (timeEl) {
+                    timeEl.textContent = now.toLocaleTimeString('pt-BR', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false,
+                        timeZone: 'America/Sao_Paulo'
+                    });
+                }
+            };
+
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        async function fetchDivinopolisTemperature() {
+            const tempEl = document.getElementById('statusTemp');
+            if (!tempEl) return;
+
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 6000);
+                const resp = await fetch(
+                    'https://api.open-meteo.com/v1/forecast?latitude=-20.1389&longitude=-44.8839&current=temperature_2m&timezone=America%2FSao_Paulo',
+                    { signal: controller.signal }
+                );
+                clearTimeout(timeout);
+                if (!resp.ok) return;
+                const data = await resp.json();
+                const currentTemp = data && data.current && typeof data.current.temperature_2m === 'number'
+                    ? Math.round(data.current.temperature_2m)
+                    : null;
+                if (currentTemp !== null) {
+                    tempEl.textContent = `${currentTemp}°C`;
+                }
+            } catch (_) {
+                // Mantém temperatura atual exibida
+            }
+        }
+
+        function initBgTheme() {
+            const saved = localStorage.getItem(bgThemeKey);
+            if (!saved) {
+                applyBgTheme('default', false);
+                return;
+            }
+            if (saved.startsWith('#')) {
+                document.getElementById('customBgColorPicker').value = saved;
+                applyCustomBgColor(saved, false);
+            } else if (BG_THEMES[saved]) {
+                applyBgTheme(saved, false);
+            } else {
+                applyBgTheme('default', false);
+            }
+        }
+
+        function selectBgTheme(themeKey) {
+            applyBgTheme(themeKey, true);
+        }
+
+        function applyBgTheme(themeKey, notify = true) {
+            const theme = BG_THEMES[themeKey] || BG_THEMES.default;
+            const root = document.documentElement;
+            root.style.setProperty('--bg-body-gradient', theme.gradient);
+            root.style.setProperty('--bg-card', theme.card);
+            root.style.setProperty('--bg-card-hover', theme.cardHover);
+            localStorage.setItem(bgThemeKey, themeKey);
+
+            document.querySelectorAll('.bg-swatch').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.bg === themeKey);
+            });
+
+            if (notify) {
+                showToast(`Fundo alterado para: ${theme.name}`, 'info');
+            }
+        }
+
+        function applyCustomBgColor(hexColor, notify = true) {
+            const root = document.documentElement;
+            const darker = adjustHexBrightness(hexColor, -35);
+            const cardBg = hexToRgba(adjustHexBrightness(hexColor, 12), 0.88);
+            const cardHover = hexToRgba(adjustHexBrightness(hexColor, 26), 0.96);
+
+            root.style.setProperty('--bg-body-gradient', `linear-gradient(135deg, ${darker} 0%, ${hexColor} 100%)`);
+            root.style.setProperty('--bg-card', cardBg);
+            root.style.setProperty('--bg-card-hover', cardHover);
+            localStorage.setItem(bgThemeKey, hexColor);
+
+            document.querySelectorAll('.bg-swatch').forEach(btn => btn.classList.remove('active'));
+
+            if (notify) {
+                showToast(`Cor de fundo personalizada aplicada (${hexColor.toUpperCase()})`, 'info');
+            }
+        }
+
+        function adjustHexBrightness(hex, amount) {
+            let col = hex.replace('#', '');
+            if (col.length === 3) col = col.split('').map(c => c + c).join('');
+            const num = parseInt(col, 16);
+            const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+            const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amount));
+            return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function hexToRgba(hex, alpha) {
+            let col = hex.replace('#', '');
+            if (col.length === 3) col = col.split('').map(c => c + c).join('');
+            const num = parseInt(col, 16);
+            const r = (num >> 16) & 255;
+            const g = (num >> 8) & 255;
+            const b = num & 255;
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        function syncInputExpandState() {
+            const pairs = [
+                { input: document.getElementById('siteName'), wrapper: document.getElementById('siteNameWrapper') },
+                { input: document.getElementById('siteUrl'), wrapper: document.getElementById('siteUrlWrapper') }
+            ];
+            pairs.forEach(({ input, wrapper }) => {
+                if (!input || !wrapper) return;
+                const active = document.activeElement === input || currentFocusedElement === input || input.value.trim().length > 0;
+                wrapper.classList.toggle('expanded', active);
+            });
+        }
+
+        function initCursorMode() {
+            const saved = localStorage.getItem(cursorModeKey);
+            if (saved === 'focus' || saved === 'off' || saved === 'both') {
+                cursorMode = saved;
+            }
+            applyCursorModeUI();
+        }
+
+        function cycleCursorMode() {
+            if (cursorMode === 'both') cursorMode = 'focus';
+            else if (cursorMode === 'focus') cursorMode = 'off';
+            else cursorMode = 'both';
+
+            localStorage.setItem(cursorModeKey, cursorMode);
+            applyCursorModeUI();
+
+            if (cursorMode === 'both' && currentFocusedElement) {
+                moveVirtualCursorToElement(currentFocusedElement);
+            }
+
+            const messages = {
+                both: 'Modo Seta Dourada + Destaque ativado!',
+                focus: 'Modo Só Destaque ativado (sem seta flutuante).',
+                off: 'Cursor e destaque desligados.'
+            };
+            showToast(messages[cursorMode], 'info');
+        }
+
+        function applyCursorModeUI() {
+            const cursorEl = document.getElementById('tvVirtualCursor');
+            const btn = document.getElementById('cursorToggleBtn');
+            const label = document.getElementById('cursorModeLabel');
+
+            if (cursorMode === 'both') {
+                cursorEl.classList.remove('hidden');
+                document.body.classList.add('highlight-enabled');
+                btn.classList.add('active');
+                label.textContent = 'Cursor TV: Seta + Foco';
+            } else if (cursorMode === 'focus') {
+                cursorEl.classList.add('hidden');
+                document.body.classList.add('highlight-enabled');
+                btn.classList.add('active');
+                label.textContent = 'Cursor TV: Só Foco';
+            } else {
+                cursorEl.classList.add('hidden');
+                document.body.classList.remove('highlight-enabled');
+                btn.classList.remove('active');
+                label.textContent = 'Cursor TV: Off';
+            }
+        }
+
+        function moveVirtualCursorToElement(el) {
+            if (!el || cursorMode !== 'both') return;
+            const cursorEl = document.getElementById('tvVirtualCursor');
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) return;
+
+            const targetX = Math.min(window.innerWidth - 24, Math.max(8, rect.left + rect.width * 0.55));
+            const targetY = Math.min(window.innerHeight - 24, Math.max(8, rect.top + rect.height * 0.55));
+
+            cursorEl.style.left = targetX + 'px';
+            cursorEl.style.top = targetY + 'px';
+        }
+
+        function setTvFocus(el) {
+            if (!el) return;
+            if (currentFocusedElement && currentFocusedElement !== el) {
+                currentFocusedElement.classList.remove('tv-focused');
+            }
+            currentFocusedElement = el;
+            el.classList.add('tv-focused');
+            el.focus({ preventScroll: true });
+            syncInputExpandState();
+
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+
+            moveVirtualCursorToElement(el);
+            setTimeout(() => moveVirtualCursorToElement(el), 220);
+        }
+
+        function getVisibleFocusables() {
+            const modalOpen = document.getElementById('confirmModal').classList.contains('active');
+            const root = modalOpen ? document.getElementById('confirmModal') : document;
+            const all = Array.from(root.querySelectorAll('.tv-focusable'));
+            return all.filter(el => {
+                if (el.disabled) return false;
+                const style = window.getComputedStyle(el);
+                if (style.display === 'none' || style.visibility === 'hidden') return false;
+                const rect = el.getBoundingClientRect();
+                return rect.width > 0 && rect.height > 0;
+            });
+        }
+
+        function findNextElementInDirection(current, direction) {
+            const candidates = getVisibleFocusables().filter(el => el !== current);
+            if (candidates.length === 0) return null;
+
+            const cRect = current.getBoundingClientRect();
+            const cx = cRect.left + cRect.width / 2;
+            const cy = cRect.top + cRect.height / 2;
+
+            let bestEl = null;
+            let bestScore = Infinity;
+
+            candidates.forEach(el => {
+                const r = el.getBoundingClientRect();
+                const ex = r.left + r.width / 2;
+                const ey = r.top + r.height / 2;
+                const dx = ex - cx;
+                const dy = ey - cy;
+
+                let isValidDir = false;
+                let primaryDist = 0;
+                let secondaryDist = 0;
+
+                if (direction === 'RIGHT' && dx > 10) {
+                    isValidDir = true;
+                    primaryDist = dx;
+                    secondaryDist = Math.abs(dy) * 2.5;
+                } else if (direction === 'LEFT' && dx < -10) {
+                    isValidDir = true;
+                    primaryDist = Math.abs(dx);
+                    secondaryDist = Math.abs(dy) * 2.5;
+                } else if (direction === 'DOWN' && dy > 10) {
+                    isValidDir = true;
+                    primaryDist = dy;
+                    secondaryDist = Math.abs(dx) * 1.8;
+                } else if (direction === 'UP' && dy < -10) {
+                    isValidDir = true;
+                    primaryDist = Math.abs(dy);
+                    secondaryDist = Math.abs(dx) * 1.8;
+                }
+
+                if (isValidDir) {
+                    const score = primaryDist + secondaryDist;
+                    if (score < bestScore) {
+                        bestScore = score;
+                        bestEl = el;
+                    }
+                }
+            });
+
+            return bestEl;
+        }
+
+        function setupRemoteControlNavigation() {
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    lastReturnTime = Date.now();
+                }
+            });
+
+            window.addEventListener('pageshow', () => {
+                lastReturnTime = Date.now();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (cursorMode !== 'both') return;
+                const cursorEl = document.getElementById('tvVirtualCursor');
+                cursorEl.style.left = e.clientX + 'px';
+                cursorEl.style.top = e.clientY + 'px';
+            });
+
+            window.addEventListener('scroll', () => {
+                if (currentFocusedElement) moveVirtualCursorToElement(currentFocusedElement);
+            }, { passive: true });
+
+            document.getElementById('linksGrid').addEventListener('scroll', () => {
+                if (currentFocusedElement) moveVirtualCursorToElement(currentFocusedElement);
+            }, { passive: true });
+
+            document.addEventListener('keydown', (e) => {
+                if (Date.now() - lastReturnTime < 800) {
+                    e.preventDefault();
+                    return;
+                }
+
+                const key = e.key;
+                const code = e.keyCode || e.which;
+                const active = document.activeElement;
+                const isTextEditing = active && (active.tagName === 'INPUT' && active.type !== 'color' || active.tagName === 'TEXTAREA');
+
+                if (isTextEditing) {
+                    if (key === 'ArrowDown' || code === 20) {
+                        e.preventDefault();
+                        const next = findNextElementInDirection(active, 'DOWN');
+                        if (next) setTvFocus(next);
+                    } else if (key === 'ArrowUp' || code === 19) {
+                        e.preventDefault();
+                        const next = findNextElementInDirection(active, 'UP');
+                        if (next) setTvFocus(next);
+                    }
+                    return;
+                }
+
+                let direction = null;
+                if (key === 'ArrowRight' || key === 'Right' || code === 22) direction = 'RIGHT';
+                else if (key === 'ArrowLeft' || key === 'Left' || code === 21) direction = 'LEFT';
+                else if (key === 'ArrowDown' || key === 'Down' || code === 20) direction = 'DOWN';
+                else if (key === 'ArrowUp' || key === 'Up' || code === 19) direction = 'UP';
+
+                if (direction) {
+                    e.preventDefault();
+                    if (!currentFocusedElement || !document.body.contains(currentFocusedElement)) {
+                        const first = getVisibleFocusables()[0];
+                        if (first) setTvFocus(first);
+                        return;
+                    }
+                    const nextEl = findNextElementInDirection(currentFocusedElement, direction);
+                    if (nextEl) {
+                        setTvFocus(nextEl);
+                    } else if (direction === 'DOWN') {
+                        scrollPage('down');
+                    } else if (direction === 'UP') {
+                        scrollPage('up');
+                    }
+                    return;
+                }
+
+                if (key === 'Enter' || key === ' ' || key === 'Select' || code === 23 || code === 66 || code === 13) {
+                    if (currentFocusedElement) {
+                        e.preventDefault();
+                        const cursorEl = document.getElementById('tvVirtualCursor');
+                        cursorEl.classList.add('clicking');
+                        setTimeout(() => cursorEl.classList.remove('clicking'), 150);
+                        const colorInput = currentFocusedElement.querySelector('input[type="color"]');
+                        if (colorInput) {
+                            colorInput.click();
+                        } else {
+                            currentFocusedElement.click();
+                        }
+                    }
+                    return;
+                }
+
+                if (key === 'PageDown' || code === 93) {
+                    e.preventDefault();
+                    scrollGrid('down');
+                } else if (key === 'PageUp' || code === 92) {
+                    e.preventDefault();
+                    scrollGrid('up');
+                } else if (key === 'Escape' || key === 'Backspace' || code === 4) {
+                    const modal = document.getElementById('confirmModal');
+                    if (modal.classList.contains('active')) {
+                        e.preventDefault();
+                        closeModal();
+                    }
+                }
+            }, true);
+        }
+
+        function scrollGrid(direction) {
+            const grid = document.getElementById('linksGrid');
+            if (!grid) return;
+            const step = Math.max(180, grid.clientHeight * 0.65);
+            if (direction === 'up') grid.scrollBy({ top: -step, behavior: 'smooth' });
+            else if (direction === 'down') grid.scrollBy({ top: step, behavior: 'smooth' });
+            else if (direction === 'top') grid.scrollTo({ top: 0, behavior: 'smooth' });
+            else if (direction === 'bottom') grid.scrollTo({ top: grid.scrollHeight, behavior: 'smooth' });
+        }
+
+        function scrollPage(direction) {
+            const step = Math.max(250, window.innerHeight * 0.65);
+            if (direction === 'up') window.scrollBy({ top: -step, behavior: 'smooth' });
+            else if (direction === 'down') window.scrollBy({ top: step, behavior: 'smooth' });
+            else if (direction === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+            else if (direction === 'bottom') window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        }
+
+        function atualizarContadorVisitantes() {
+            let count = Number(localStorage.getItem(visitorCountKey) || 0);
+            count += 1;
+            localStorage.setItem(visitorCountKey, count);
+            document.getElementById('visitorCount').textContent = count;
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 15 + 's';
+                p.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(p);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+            toast.innerHTML = `
+                <i class="fas ${icons[type] || icons.info}"></i>
+                <span class="toast-text">${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        let modalCallback = null;
+        function showModal(title, text, confirmText, callback) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').textContent = text;
+            document.getElementById('modalConfirmBtn').textContent = confirmText;
+            modalCallback = callback;
+            document.getElementById('confirmModal').classList.add('active');
+            setTimeout(() => setTvFocus(document.getElementById('modalCancelBtn')), 100);
+        }
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            modalCallback = null;
+            const first = getVisibleFocusables()[0];
+            if (first) setTvFocus(first);
+        }
+        document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+            if (modalCallback) modalCallback();
+            closeModal();
+        });
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('confirmModal')) closeModal();
+        });
+
+        function formatUrl(url) {
+            url = url.trim();
+            if (!url) return '';
+            if (!url.startsWith('http')) url = 'https://' + url;
+            const regex = /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/.*)?$/;
+            return regex.test(url) ? url : null;
+        }
+
+        function isValidBinId(id) {
+            return /^[a-f0-9]{24}$/i.test(id);
+        }
+
+        function getDomain(url) {
+            try {
+                const u = new URL(url);
+                return u.hostname.replace('www.', '');
+            } catch {
+                return url;
+            }
+        }
+
+        function getFaviconUrl(url) {
+            try {
+                const domain = getDomain(url);
+                return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+            } catch {
+                return null;
+            }
+        }
+
+        function ordenarLinks() {
+            links.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }));
+        }
+
+        function renderLinks() {
+            const grid = document.getElementById('linksGrid');
+
+            if (links.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        ${FALLBACK_LINK_SVG}
+                        <p>Nenhum link salvo ainda</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = '';
+            links.forEach((link, index) => {
+                const favicon = getFaviconUrl(link.url);
+                const card = document.createElement('div');
+                card.className = 'icon-card tv-focusable';
+                card.tabIndex = 0;
+                card.onmousemove = () => {
+                    if (Date.now() - lastReturnTime < 800) return;
+                    if (currentFocusedElement !== card) {
+                        setTvFocus(card);
+                    }
+                };
+                card.onclick = () => openLink(link.url);
+                card.innerHTML = `
+                    <div class="icon-actions">
+                        <button class="btn-icon-sm tv-focusable" onclick="event.stopPropagation(); editarLink(${index})" title="Editar">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button class="btn-icon-sm delete tv-focusable" onclick="event.stopPropagation(); confirmDelete(${index})" title="Excluir">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="icon-favicon">
+                        ${favicon ? `<img src="${favicon}" alt="" onerror="this.parentElement.innerHTML = FALLBACK_LINK_SVG;">` : FALLBACK_LINK_SVG}
+                    </div>
+                    <div class="icon-name">${escapeHtml(link.name)}</div>
+                    <div class="icon-url">${escapeHtml(getDomain(link.url))}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function openLink(url) {
+            if (isOpeningLink) return;
+            isOpeningLink = true;
+            setTimeout(() => { isOpeningLink = false; }, 1200);
+
+            const newWin = window.open(url, '_blank', 'noopener,noreferrer');
+            if (newWin) {
+                newWin.opener = null;
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') saveLink();
+        }
+
+        function saveLink() {
+            const nameInput = document.getElementById('siteName');
+            const urlInput = document.getElementById('siteUrl');
+            let name = nameInput.value.trim();
+            let url = formatUrl(urlInput.value);
+
+            if (!name || !url) {
+                showToast('Preencha nome e URL válidos!', 'error');
+                return;
+            }
+
+            const duplicateIndex = links.findIndex((l, i) => l.url === url && i !== editIndex);
+            if (duplicateIndex !== -1) {
+                showToast('Este link já existe!', 'error');
+                return;
+            }
+
+            const linkData = { name, url, timestamp: Date.now() };
+
+            if (editIndex === -1) {
+                links.push(linkData);
+                showToast('Link adicionado com sucesso!');
+            } else {
+                links[editIndex] = { ...links[editIndex], ...linkData };
+                showToast('Link atualizado com sucesso!');
+            }
+
+            editIndex = -1;
+            resetForm();
+            atualizarTudo();
+        }
+
+        function editarLink(index) {
+            document.getElementById('siteName').value = links[index].name;
+            document.getElementById('siteUrl').value = links[index].url;
+            editIndex = index;
+            document.getElementById('formTitleText').textContent = 'Editar Link';
+            document.getElementById('saveBtnText').textContent = 'Atualizar';
+            document.getElementById('cancelBtn').style.display = 'inline-flex';
+            setTvFocus(document.getElementById('siteName'));
+        }
+
+        function cancelEdit() {
+            editIndex = -1;
+            resetForm();
+        }
+
+        function resetForm() {
+            document.getElementById('siteName').value = '';
+            document.getElementById('siteUrl').value = '';
+            document.getElementById('formTitleText').textContent = 'Adicionar Novo Link';
+            document.getElementById('saveBtnText').textContent = 'Salvar';
+            document.getElementById('cancelBtn').style.display = 'none';
+            syncInputExpandState();
+        }
+
+        function confirmDelete(index) {
+            showModal(
+                'Excluir Link',
+                `Tem certeza que deseja excluir "${links[index].name}"?`,
+                'Excluir',
+                () => { excluirLink(index); }
+            );
+        }
+
+        function excluirLink(index) {
+            links.splice(index, 1);
+            atualizarTudo();
+            showToast('Link excluído!');
+        }
+
+        function atualizarTudo() {
+            ordenarLinks();
+            localStorage.setItem('helenio_links', JSON.stringify(links));
+            localStorage.setItem('helenio_last_save', new Date().toISOString());
+            renderLinks();
+        }
+
+        function generateBackup() {
+            if (links.length === 0) {
+                showToast('Não há links para exportar', 'info');
+                return;
+            }
+            const code = btoa(JSON.stringify(links));
+            document.getElementById('backupCode').value = code;
+            showToast('Código de backup gerado!');
+        }
+
+        function restoreBackup() {
+            const code = document.getElementById('backupCode').value.trim();
+            if (!code) {
+                showToast('Cole um código de backup primeiro!', 'error');
+                return;
+            }
+            try {
+                const restored = JSON.parse(atob(code));
+                if (!Array.isArray(restored)) throw new Error('Formato inválido');
+
+                showModal(
+                    'Restaurar Backup',
+                    `Restaurar ${restored.length} links? Os links atuais serão substituídos.`,
+                    'Restaurar',
+                    () => {
+                        links = restored.map(l => ({ ...l, timestamp: l.timestamp || Date.now() }));
+                        atualizarTudo();
+                        showToast('Backup restaurado com sucesso!');
+                    }
+                );
+            } catch (e) {
+                showToast('Código de backup inválido!', 'error');
+            }
+        }
+
+        function copyBackupCode() {
+            const textarea = document.getElementById('backupCode');
+            if (!textarea.value) {
+                showToast('Nada para copiar', 'info');
+                return;
+            }
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Código copiado!');
+        }
+
+        async function jsonBinRequest(url, options = {}) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 15000);
+            try {
+                const response = await fetch(url, {
+                    ...options,
+                    signal: controller.signal,
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Access-Key": accessKey,
+                        ...(options.headers || {})
+                    }
+                });
+                const raw = await response.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; }
+                catch { data = { message: raw || "Resposta inválida do servidor." }; }
+
+                if (!response.ok) {
+                    const details = data.message || `HTTP ${response.status}`;
+                    throw new Error(`JSONBin (${response.status}): ${details}`);
+                }
+                return data;
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    throw new Error("Tempo esgotado: o servidor não respondeu em 15 segundos.");
+                }
+                if (error instanceof TypeError) {
+                    throw new Error("Não foi possível acessar o servidor. Verifique a internet ou tente novamente.");
+                }
+                throw error;
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        function showCloudError(status, error, fallback) {
+            status.innerHTML = '<i class="fas fa-times-circle"></i> Falha na nuvem';
+            status.className = 'backup-status offline';
+            const message = error && error.message ? error.message : fallback;
+            showToast(message, 'error');
+        }
+
+        async function uploadToCloud() {
+            const backupStatus = document.getElementById('backupStatus');
+            backupStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            backupStatus.className = 'backup-status';
+
+            let binId = (document.getElementById('backupCode').value.trim()
+                || localStorage.getItem(binStorageKey)
+                || defaultBinId).trim();
+
+            const creating = !isValidBinId(binId);
+            const url = creating
+                ? "https://api.jsonbin.io/v3/b"
+                : `https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`;
+            const options = {
+                method: creating ? "POST" : "PUT",
+                body: JSON.stringify(links)
+            };
+            if (creating) {
+                options.headers = {
+                    "X-Bin-Name": "helenio_links_backup",
+                    "X-Bin-Private": "true"
+                };
+            }
+
+            try {
+                const data = await jsonBinRequest(url, options);
+                const savedBinId = creating ? data?.metadata?.id : binId;
+                if (!savedBinId || !isValidBinId(savedBinId)) {
+                    throw new Error("O JSONBin não retornou um ID válido para o backup.");
+                }
+                localStorage.setItem(binStorageKey, savedBinId);
+                document.getElementById('backupCode').value = savedBinId;
+                backupStatus.innerHTML = '<i class="fas fa-check-circle"></i> Sincronizado';
+                backupStatus.className = 'backup-status';
+                showToast('Backup salvo na nuvem com sucesso!');
+            } catch (error) {
+                showCloudError(backupStatus, error, 'Falha ao enviar backup.');
+            }
+        }
+
+        async function downloadFromCloud() {
+            const backupStatus = document.getElementById('backupStatus');
+            backupStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Baixando...';
+            backupStatus.className = 'backup-status';
+
+            const binId = (document.getElementById('backupCode').value.trim()
+                || localStorage.getItem(binStorageKey)
+                || defaultBinId).trim();
+
+            if (!isValidBinId(binId)) {
+                backupStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> ID inválido';
+                backupStatus.className = 'backup-status offline';
+                showToast('Insira um ID de Bin válido (24 caracteres)', 'error');
+                return;
+            }
+
+            try {
+                const data = await jsonBinRequest(
+                    `https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`,
+                    { method: "GET" }
+                );
+                if (!Array.isArray(data.record)) {
+                    throw new Error("O conteúdo salvo na nuvem não é uma lista de links válida.");
+                }
+
+                links = data.record.map(item => ({
+                    ...item,
+                    timestamp: item.timestamp || Date.now()
+                }));
+                atualizarTudo();
+                localStorage.setItem(binStorageKey, binId);
+                document.getElementById('backupCode').value = binId;
+                backupStatus.innerHTML = '<i class="fas fa-check-circle"></i> Sincronizado';
+                backupStatus.className = 'backup-status';
+                showToast('Backup sincronizado da nuvem!');
+            } catch (error) {
+                showCloudError(backupStatus, error, 'Falha ao baixar backup.');
+            }
+        }
+    </script>
+</body>
+</html>
